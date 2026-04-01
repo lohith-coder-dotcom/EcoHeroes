@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoHeroes - Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="authGate" class="auth-gate" aria-label="Sign in">
+    <div class="auth-gate-inner">
+      <div class="auth-brand">
+        <span class="auth-logo" aria-hidden="true">♻</span>
+        <h1 class="auth-title">EcoHeroes</h1>
+        <p class="auth-tagline">Save the roads. Play for the planet.</p>
+      </div>
+      <div class="auth-grid">
+        <div id="signupView" class="auth-view">
+          <form id="signupForm" class="cmg-panel cmg-panel--green">
+            <h2 class="cmg-panel-title">New player</h2>
+            <label>Username<input type="text" id="signupUsername" required autocomplete="username" /></label>
+            <label>Password<input type="password" id="signupPassword" required minlength="6" autocomplete="new-password" /></label>
+            <button type="submit" class="cmg-btn cmg-btn--primary">Create profile</button>
+          </form>
+          <p class="auth-switch">Do you already have an account? <a href="#" id="goToLogin">Log in</a></p>
+        </div>
+        <div id="loginView" class="auth-view hidden">
+          <form id="loginForm" class="cmg-panel cmg-panel--blue">
+            <h2 class="cmg-panel-title">Welcome back</h2>
+            <label>Username<input type="text" id="loginUsername" required autocomplete="username" /></label>
+            <label>Password<input type="password" id="loginPassword" required autocomplete="current-password" /></label>
+            <button type="submit" class="cmg-btn cmg-btn--accent">Log in</button>
+          </form>
+          <p class="auth-switch">New here? <a href="#" id="goToSignup">Create profile</a></p>
+        </div>
+      </div>
+      <p id="authMessage" class="auth-message" role="status"></p>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell hidden">
+    <header class="cmg-topbar">
+      <div class="cmg-topbar-brand">
+        <span class="cmg-mascot" aria-hidden="true">🌱</span>
+        <div>
+          <strong class="cmg-site-name">EcoHeroes</strong>
+          <span class="cmg-welcome">Hi, <span id="userNameView"></span>!</span>
+        </div>
+      </div>
+      <p id="appMessage" class="app-message" role="status"></p>
+      <button type="button" id="logoutBtn" class="cmg-btn cmg-btn--small cmg-btn--red">Log out</button>
+    </header>
+
+    <nav class="cmg-nav" aria-label="Main">
+      <a class="cmg-nav-tile cmg-nav-tile--green active" href="index.html">Home</a>
+      <a class="cmg-nav-tile cmg-nav-tile--blue" href="ideas.html">Ideas</a>
+      <a class="cmg-nav-tile cmg-nav-tile--red" href="videos.html">Videos</a>
+      <a class="cmg-nav-tile cmg-nav-tile--green" href="contact.html">Contact</a>
+      <a class="cmg-nav-tile cmg-nav-tile--blue" href="about.html">About</a>
+      <div class="cmg-progress" aria-label="Points progress">
+        <span id="pointsProgressLabel" class="cmg-progress-label">0 / 100 points (0%)</span>
+        <div class="cmg-progress-track">
+          <div id="pointsProgressFill" class="cmg-progress-fill"></div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="cmg-main">
+      <section class="cmg-card">
+        <h2 class="cmg-section-title">Your dashboard</h2>
+        <div class="cmg-stats">
+          <div class="cmg-stat cmg-stat--blue"><span>Current class</span> <strong id="userClassView"></strong></div>
+          <div class="cmg-stat cmg-stat--blue"><span>Status</span> <strong id="activityStatusView"></strong></div>
+          <div class="cmg-stat cmg-stat--green"><span>Coins</span> <strong id="coinsView"></strong></div>
+          <div class="cmg-stat cmg-stat--red"><span>Points</span> <strong id="pointsView"></strong> / <strong id="pointsGoalView">100</strong></div>
+        </div>
+        <div id="innovatorsDeal" class="hidden">
+          <h3 class="cmg-subtitle">Classes</h3>
+          <div class="class-grid">
+            <article class="cmg-panel cmg-panel--mini">
+              <h4 class="cmg-mini-title">Innovators</h4>
+              <p>Unlock with 25 coins.</p>
+              <button type="button" id="buyInnovatorsBtn" class="cmg-btn cmg-btn--blue">Buy for 25 Coins</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="cmg-card">
+        <h2 class="cmg-section-title">Home</h2>
+        <p>EcoHeroes helps people report roadside trash with videos, submit green ideas, and earn coins for positive environmental action.</p>
+        <ul class="cmg-rules">
+          <li>1 uploaded video = <strong>2 coins</strong></li>
+          <li>1 accepted idea for Creators = <strong>15 coins</strong></li>
+          <li>Publishing videos and ideas is <strong>free</strong> — earn coins from uploads and accepted ideas.</li>
+        </ul>
+      </section>
+
+      <section class="cmg-card cmg-home-preview--green">
+        <h2 class="cmg-section-title">Ideas</h2>
+        <p>Sketch your green idea, publish it, and browse what the community shared.</p>
+        <a class="cmg-preview-cta" href="ideas.html">Open Ideas</a>
+      </section>
+
+      <section class="cmg-card cmg-home-preview--red">
+        <h2 class="cmg-section-title">Videos</h2>
+        <p>Upload links to roadside trash reports and see everyone’s video list.</p>
+        <a class="cmg-preview-cta" href="videos.html">Open Videos</a>
+      </section>
+
+      <section class="cmg-card cmg-home-preview--green">
+        <h2 class="cmg-section-title">Contact</h2>
+        <p>Email and phone for support when you need help with EcoHeroes.</p>
+        <a class="cmg-preview-cta" href="contact.html">Open Contact</a>
+      </section>
+
+      <section class="cmg-card cmg-home-preview--blue">
+        <h2 class="cmg-section-title">About</h2>
+        <p>What EcoHeroes is about: cleaner roads, creativity, and learning together.</p>
+        <a class="cmg-preview-cta" href="about.html">Open About</a>
+      </section>
+    </main>
+
+    <footer class="cmg-footer">
+      <p>EcoHeroes © 2026 — Green, blue &amp; red for a cleaner tomorrow.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

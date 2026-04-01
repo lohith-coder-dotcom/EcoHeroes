@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoHeroes - Contact</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="authGate" class="auth-gate hidden" aria-label="Sign in">
+    <div class="auth-gate-inner">
+      <div class="auth-brand">
+        <span class="auth-logo" aria-hidden="true">♻</span>
+        <h1 class="auth-title">EcoHeroes</h1>
+        <p class="auth-tagline">Save the roads. Play for the planet.</p>
+      </div>
+      <div class="auth-grid">
+        <div id="signupView" class="auth-view">
+          <form id="signupForm" class="cmg-panel cmg-panel--green">
+            <h2 class="cmg-panel-title">New player</h2>
+            <label>Username<input type="text" id="signupUsername" required autocomplete="username" /></label>
+            <label>Password<input type="password" id="signupPassword" required minlength="6" autocomplete="new-password" /></label>
+            <button type="submit" class="cmg-btn cmg-btn--primary">Create profile</button>
+          </form>
+          <p class="auth-switch">Do you already have an account? <a href="#" id="goToLogin">Log in</a></p>
+        </div>
+        <div id="loginView" class="auth-view hidden">
+          <form id="loginForm" class="cmg-panel cmg-panel--blue">
+            <h2 class="cmg-panel-title">Welcome back</h2>
+            <label>Username<input type="text" id="loginUsername" required autocomplete="username" /></label>
+            <label>Password<input type="password" id="loginPassword" required autocomplete="current-password" /></label>
+            <button type="submit" class="cmg-btn cmg-btn--accent">Log in</button>
+          </form>
+          <p class="auth-switch">New here? <a href="#" id="goToSignup">Create profile</a></p>
+        </div>
+      </div>
+      <p id="authMessage" class="auth-message" role="status"></p>
+    </div>
+  </div>
+
+  <div id="appShell" class="app-shell">
+    <header class="cmg-topbar">
+      <div class="cmg-topbar-brand">
+        <span class="cmg-mascot" aria-hidden="true">🌱</span>
+        <div>
+          <strong class="cmg-site-name">EcoHeroes</strong>
+          <span class="cmg-welcome">Hi, <span id="userNameView"></span>!</span>
+        </div>
+      </div>
+      <p id="appMessage" class="app-message" role="status"></p>
+      <button type="button" id="logoutBtn" class="cmg-btn cmg-btn--small cmg-btn--red">Log out</button>
+    </header>
+
+    <nav class="cmg-nav" aria-label="Main">
+      <a class="cmg-nav-tile cmg-nav-tile--green" href="index.html">Home</a>
+      <a class="cmg-nav-tile cmg-nav-tile--blue" href="ideas.html">Ideas</a>
+      <a class="cmg-nav-tile cmg-nav-tile--red" href="videos.html">Videos</a>
+      <a class="cmg-nav-tile cmg-nav-tile--green active" href="contact.html">Contact</a>
+      <a class="cmg-nav-tile cmg-nav-tile--blue" href="about.html">About</a>
+      <div class="cmg-progress" aria-label="Points progress">
+        <span id="pointsProgressLabel" class="cmg-progress-label">0 / 100 points (0%)</span>
+        <div class="cmg-progress-track">
+          <div id="pointsProgressFill" class="cmg-progress-fill"></div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="cmg-main">
+      <section class="cmg-card">
+        <h2 class="cmg-section-title">Contact</h2>
+        <p>Email: support@ecohheroes.org</p>
+        <p>Phone: +1 (555) 010-2040</p>
+      </section>
+    </main>
+
+    <footer class="cmg-footer">
+      <p>EcoHeroes © 2026 — Green, blue &amp; red for a cleaner tomorrow.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
